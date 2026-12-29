@@ -1,0 +1,4 @@
+test_id,case_type,input_summary,expected_result,observed_result,status,evidence
+TC-01,Normal case,"sensor=voltage, value=42, threshold=60, status=open",Valid record; value <= threshold (PASS),PASS,Pass,Output from validate_sensors.py
+TC-02,Missing-input case,"sensor=current, value="""", threshold=57, status=open",Rejected without silently replacing missing value,FLAGGED/FAIL | Missing or empty field: value,Pass,Output from validate_sensors.py
+TC-03,Constraint violation,"sensor=temperature, value=71, threshold=56, status=pending",Flagged because 71°C > 56°C threshold,FLAGGED/FAIL | Threshold exceeded: value (71.0°C) > threshold (56.0°C),Pass,Output from validate_sensors.py
